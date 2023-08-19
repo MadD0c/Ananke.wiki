@@ -2,6 +2,7 @@
 Clone this repository into your `printer_data/config`
 ```
 git clone https://github.com/MadD0c/Ananke.git
+ln -s ~/Ananke printer_data/config/Ananke
 ```
 Add below to your `printer.cfg` file. All options available can be found in `system/settings.cfg`
 ```
