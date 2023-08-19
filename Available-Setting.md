@@ -154,7 +154,37 @@ Add settings here to allow for persistence across reboots and prints. The prefex
 | Setting | Default | Type | Description |
 |----------|---------|------|-------|
 | default_temp |220|Integer| The default temperature used |
-| x |-15|Integer| Filament change park coordinate foto enable KAMP information output when running. This is useful for debugging. |
+| x |-15|Integer| Filament change park coordinate for X |
+| y |220|Integer| Filament change park coordinate for Y |
+| zmin |150|Integer| Minimum filament change park height |
+| z |10|Integer| Filament change z-hop height |
+| load_delay |0|Integer| Delay before loading on filament insert |
+| load_fast |400|Integer| Length to load the filament before reaching the hotend |
+| load_slow |75|Integer| Length to extrude/purge filament out of hotend |
+| unload_length |430|Integer| Length of filament to retract during unload |
+| purge_length |50|Integer| Length of filament to extrude during purge |
+| post_load_retraction |0|Integer| Amount to retract after loading to limit oozing (in mm) |
+| fast_speed |1000|Integer| Speed for fast extruder moves (between extruder and hotend) |
+| med_speed |500|Integer| Speed for medium extruder moves (extruder catching the new filament) |
+| slow_speed |250|Integer| Speed for slow extruder moves (actual extrusion out of the hotend) |
+| park_speed |9000|Integer| Speed of X/Y moves during parking |
+
+                           # NOTE: Speeds are given in mm/min 
+################################
+##### Post Print Variables #####
+################################
+| Setting | Default | Type | Description |
+|----------|---------|------|-------|
+| end_print |True|Boolean| |
+| power_off |False|Boolean| |
+| off_macro |POWEROFF|Macro| |
+| unload_filament |False|Boolean| |
+| m600 |M600|Macro| |
+
+KAMP Settings
+| Setting | Default | Type | Description |
+|----------|---------|------|-------|
+| verbose_enable |True|Boolean| KAMP information output when running. This is useful for debugging. |
 | mesh_margin |0|Integer| xpands the mesh size in millimeters if desired. Leave at 0 to disable. |
 | fuzz_amount |0|Integer| Slightly randomizes mesh points to spread out wear from nozzle-based probes. Leave at 0 to disable. |
 | probe_dock_enable |False|Boolean| Set to True to enable the usage of a dockable probe. |
