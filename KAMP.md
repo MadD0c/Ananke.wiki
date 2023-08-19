@@ -21,15 +21,10 @@ If you would like to make use of KAMP it needs to be installed as per their inst
 >     managed_services: klipper
 >     primary_branch: main
 >     ```
+> Note:
+Whenever Moonraker configurations are changed, it must be restarted for changes to take effect. If you do not want moonraker to notify you of future updates to KAMP, feel free to skip this.
 
->     > **Note:**
->     > Whenever Moonraker configurations are changed, it must be restarted for changes to take effect. If you do not want moonraker to notify you of future updates to KAMP, feel free to skip this.
-
-There is no need to continue after Step 2 of their instructions as at that point Ananke takes over. The only additional step is to add below into your `printer.cfg` file.
-```
-[include Ananke/ananke.cfg]
-```
-The rest can be modified via the settings.
+There is no need to continue after Step 2 of their instructions as at that point Ananke takes over. The rest can be modified via the settings.
 
 ### KAMP Settings
 | Setting | Default | Type | Description |
