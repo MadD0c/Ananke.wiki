@@ -11,6 +11,7 @@ gcode: # This line is required by Klipper.
 [include Ananke/ananke.cfg]
 
 [idle_timeout]
+timeout: 1800
 gcode: _IDLER
 
 [file_manager]
@@ -27,8 +28,6 @@ on_error_gcode: CANCEL_PRINT
 [display_status]
 
 [exclude_object]
-
-[sdcard_loop]
 ```
 Once you have restarted Klipper Ananke will be active.
 
