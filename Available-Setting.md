@@ -83,7 +83,7 @@ Add settings here to allow for persistence across reboots and prints. The prefex
 |----------|---------|------|-------|
 | docking_probe |False|Boolean| |
 | attach_macro |Attach_Probe|Macro| |
-| dock_macro |Dock_Probe|Macro| |
+| detach_macro |Dock_Probe|Macro| |
 | z_tilt |True|Boolean| |
 | qgl |False|Boolean| |
 
@@ -142,7 +142,7 @@ Add settings here to allow for persistence across reboots and prints. The prefex
 | purge_travel_speed |300|Integer| Travel speed |
 
 
-### M600 AND FILAMENT SENSOR CONFIGURATION
+### Filament Sensor Settings
 | Setting | Default | Type | Description |
 |----------|---------|------|-------|
 | auto_filament_sensor |False|Boolean| Filament sensor auto activation |
@@ -150,29 +150,28 @@ Add settings here to allow for persistence across reboots and prints. The prefex
 | auto_load |False|Boolean| Filament auto load on runout |
 | auto_unload |False|Boolean| Filament auto unload on runout |
 
-#### The following manage behavior during filament changes:
+### Filament Change Settings
 | Setting | Default | Type | Description |
 |----------|---------|------|-------|
-| default_temp |220|Integer| The default temperature used |
-| x |-15|Integer| Filament change park coordinate for X |
-| y |220|Integer| Filament change park coordinate for Y |
-| zmin |150|Integer| Minimum filament change park height |
-| z |10|Integer| Filament change z-hop height |
-| load_delay |0|Integer| Delay before loading on filament insert |
-| load_fast |400|Integer| Length to load the filament before reaching the hotend |
-| load_slow |75|Integer| Length to extrude/purge filament out of hotend |
-| unload_length |430|Integer| Length of filament to retract during unload |
-| purge_length |50|Integer| Length of filament to extrude during purge |
-| post_load_retraction |0|Integer| Amount to retract after loading to limit oozing (in mm) |
-| fast_speed |1000|Integer| Speed for fast extruder moves (between extruder and hotend) |
-| med_speed |500|Integer| Speed for medium extruder moves (extruder catching the new filament) |
-| slow_speed |250|Integer| Speed for slow extruder moves (actual extrusion out of the hotend) |
-| park_speed |9000|Integer| Speed of X/Y moves during parking |
+| m600_default_temp |220|Integer| The default temperature used |
+| m600_x |-15|Integer| Filament change park coordinate for X |
+| m600_y |220|Integer| Filament change park coordinate for Y |
+| m600_zmin |150|Integer| Minimum filament change park height |
+| m600_z |10|Integer| Filament change z-hop height |
+| m600_load_delay |0|Integer| Delay before loading on filament insert |
+| m600_load_fast |400|Integer| Length to load the filament before reaching the hotend |
+| m600_load_slow |75|Integer| Length to extrude/purge filament out of hotend |
+| m600_unload_length |430|Integer| Length of filament to retract during unload |
+| m600_purge_length |50|Integer| Length of filament to extrude during purge |
+| m600_post_load_retraction |0|Integer| Amount to retract after loading to limit oozing (in mm) |
+| m600_fast_speed |1000|Integer| Speed for fast extruder moves (between extruder and hotend) |
+| m600_med_speed |500|Integer| Speed for medium extruder moves (extruder catching the new filament) |
+| m600_slow_speed |250|Integer| Speed for slow extruder moves (actual extrusion out of the hotend) |
+| m600_park_speed |9000|Integer| Speed of X/Y moves during parking |
 
-                           # NOTE: Speeds are given in mm/min 
-################################
-##### Post Print Variables #####
-################################
+*_NOTE: Speeds are given in mm/min_
+
+### Post Print Variables #####
 | Setting | Default | Type | Description |
 |----------|---------|------|-------|
 | end_print |True|Boolean| |
@@ -184,23 +183,21 @@ Add settings here to allow for persistence across reboots and prints. The prefex
 KAMP Settings
 | Setting | Default | Type | Description |
 |----------|---------|------|-------|
-| verbose_enable |True|Boolean| KAMP information output when running. This is useful for debugging. |
-| mesh_margin |0|Integer| xpands the mesh size in millimeters if desired. Leave at 0 to disable. |
-| fuzz_amount |0|Integer| Slightly randomizes mesh points to spread out wear from nozzle-based probes. Leave at 0 to disable. |
-| probe_dock_enable |False|Boolean| Set to True to enable the usage of a dockable probe. |
-| attach_macro |Attach_Probe|Macro| The macro that is used to attach the probe. |
-| detach_macro |Dock_Probe|Macro| The macro that is used to store the probe. |
-| purge_height |0.8|Integer| Z position of nozzle during purge, default is 0.8. |
-| tip_distance |0|Integer| Distance between tip of filament and nozzle before purge. Should be similar to PRINT_END final retract amount. |
-| purge_margin |10|Integer| Distance the purge will be in front of the print area, default is 10. |
-| purge_amount |30|Integer| Amount of filament to be purged prior to printing. |
-| flow_rate |12|Integer|Flow rate of purge in mm3/s. Default is 12. |
-| smart_park_height |10|Integer| Z position for Smart Park, default is 10. |
+| kamp_verbose_enable |True|Boolean| KAMP information output when running. This is useful for debugging. |
+| kamp_mesh_margin |0|Integer| xpands the mesh size in millimeters if desired. Leave at 0 to disable. |
+| kamp_fuzz_amount |0|Integer| Slightly randomizes mesh points to spread out wear from nozzle-based probes. Leave at 0 to disable. |
+| kamp_probe_dock_enable |False|Boolean| Set to True to enable the usage of a dockable probe. |
+| kamp_purge_height |0.8|Integer| Z position of nozzle during purge. |
+| kamp_tip_distance |0|Integer| Distance between tip of filament and nozzle before purge. Should be similar to PRINT_END final retract amount. |
+| kamp_purge_margin |10|Integer| Distance the purge will be in front of the print area. |
+| kamp_purge_amount |30|Integer| Amount of filament to be purged prior to printing. |
+| kamp_flow_rate |12|Integer|Flow rate of purge in mm3/s. |
+| kamp_smart_park_height |10|Integer| Z position for Smart Park. |
 
 ### Notification Settings
 | Setting | Default | Type | Description |
 |----------|---------|------|-------|
-| output |117|Integer| Select 116, 117 or 118 to specify output method for feedback |
+| status_output |117|Integer| Select 116, 117 or 118 to specify output method for feedback |
 | led_status |False|Boolean| Use LED Status macros such as on the stealthburner |
 | audio_status |False|Boolean| Use audio feedback macros |
 | audio_freq |5|Integer| The frequency to repeat the audio tone |
