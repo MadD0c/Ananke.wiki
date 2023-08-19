@@ -33,7 +33,7 @@ on_error_gcode: CANCEL_PRINT
 Once you have restarted Klipper Ananke will be active.
 
 ### Slicer Setup
-To make use of Ananke's features add these to your slicer profiles. This is I have tested and can confirm it is compatible with the Slic3r family (PrucerSlicer, SuperSlicer and OrcaSlicer).
+To make use of Ananke's features add these to your slicer profiles. This I have tested and can confirm it is compatible with the Slic3r family (PrucerSlicer, SuperSlicer and OrcaSlicer).
 ##### Start G-code
 ```
 SET_GCODE_VARIABLE MACRO=_printcfg VARIABLE=extruder_temp VALUE={first_layer_temperature[initial_extruder]}
