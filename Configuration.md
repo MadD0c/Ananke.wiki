@@ -80,10 +80,5 @@ SET_GCODE_VARIABLE MACRO=_printcfg VARIABLE=nevermore VALUE=False
 SET_GCODE_VARIABLE MACRO=_printcfg VARIABLE=use_scrubber VALUE=False
 SET_GCODE_VARIABLE MACRO=_printcfg VARIABLE=chamber_temp VALUE={chamber_temperature}
 ```
-It would be possible to set this up in Ultimaker Cura. Unfortunately due to its issues with layer change placeholders and commands as well as the limited UI, doing such would require post processing plugin. At this time I have not attempted this but will update once I have figured it out
 
-If you are using KAMP make sure the `Labeling Objects` is selected in your slicer's printer profile.
-
-![](https://raw.githubusercontent.com/kyleisah/Klipper-Adaptive-Meshing-Purging/main/Photos/Meshing-Assets/slicer-setting.png)
-
-_Image from [KAMP Repository](https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging)_
+_It would be possible to set this up in Ultimaker Cura. Unfortunately due to its issues with layer change placeholders and commands as well as the limited UI, doing such would require post processing plugin. At this time I have not attempted this but will update once I have figured it out_
