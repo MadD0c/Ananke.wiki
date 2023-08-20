@@ -2,7 +2,8 @@
 The following settings need to be set in your `printer.cfg`. If already present please replace with these.
 ```
 [gcode_macro _usercfg]
-# Place all your customized options here. This will prevent them resetting on updates as well make backing up easier.
+# Place all your customized options here. 
+#This will prevent them resetting on updates as well make backing up easier.
 # example:
 #variable_audio_status: False
 gcode: # This line is required by Klipper.
