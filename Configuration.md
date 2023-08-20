@@ -14,9 +14,6 @@ gcode: # This line is required by Klipper.
 timeout: 1800
 gcode: _IDLER
 
-[file_manager]
-enable_object_processing: True
-
 [pause_resume]
 
 [respond]
@@ -29,7 +26,13 @@ on_error_gcode: CANCEL_PRINT
 
 [exclude_object]
 ```
-Once you have restarted Klipper Ananke will be active.
+Then add the following setting to your `moonraker.conf`
+```
+[file_manager]
+enable_object_processing: True
+```
+After you have restarted both Klipper and Moonraker Ananke will be active.
+
 
 ### Slicer Setup
 To make use of Ananke's features add these to your slicer profiles. This I have tested and can confirm it is compatible with the Slic3r family (PrucerSlicer, SuperSlicer and OrcaSlicer).
@@ -69,3 +72,8 @@ SET_GCODE_VARIABLE MACRO=_printcfg VARIABLE=use_scrubber VALUE=False
 SET_GCODE_VARIABLE MACRO=_printcfg VARIABLE=chamber_temp VALUE={chamber_temperature}
 ```
 It would be possible to set this up in Ultimaker Cura. Unfortunately due to its issues with layer change placeholders and commands as well as the limited UI, doing such would require post processing plugin. At this time I have not attempted this but will update once I have figured it out
+
+If you are using KAMP make sure the `Labeling Objects` is selected in your slicer's printer profile.
+![](https://raw.githubusercontent.com/kyleisah/Klipper-Adaptive-Meshing-Purging/main/Photos/Meshing-Assets/slicer-setting.png)
+
+<span style="font-size:5px">Image from [KAMP Repository](https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging)</span>
