@@ -1,30 +1,29 @@
 ### KAMP Installation
 
-If you would like to make use of KAMP it needs to be installed as per their instructions as below.
-> The cleanest and easiest way to get started with KAMP is to use Moonraker's Update Manager utility. This will allow you to easily install and helps to provide future updates when more features are rolled out!
+If you would like to make use of KAMP it needs to be installed as per the instructions as below.
 
-> 1. `ssh` into your Klipper device and execute the following commands:
->    ```bash
->     cd
->     
->     git clone https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging.git
->     
->     ln -s ~/Klipper-Adaptive-Meshing-Purging/Configuration printer_data/config/KAMP
+ 1. `ssh` into your Klipper device and execute the following commands:
+    ```bash
+     cd
+     
+     git clone https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging.git
+     
+    ln -s ~/Klipper-Adaptive-Meshing-Purging/Configuration ~/Ananke/KAMP
 
-> 2. Open your `moonraker.cfg` file and add this configuration:
->    ```yaml
->    [update_manager Klipper-Adaptive-Meshing-Purging]
->     type: git_repo
->     channel: dev
->     path: ~/Klipper-Adaptive-Meshing-Purging
->     origin: https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging.git
->     managed_services: klipper
->     primary_branch: main
->     ```
-> Note:
+ 2. Open your `moonraker.cfg` file and add this configuration:
+    ```yaml
+    [update_manager Klipper-Adaptive-Meshing-Purging]
+     type: git_repo
+     channel: dev
+     path: ~/Klipper-Adaptive-Meshing-Purging
+     origin: https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging.git
+     managed_services: klipper
+     primary_branch: main
+     ```
+ Note:
 Whenever Moonraker configurations are changed, it must be restarted for changes to take effect. If you do not want moonraker to notify you of future updates to KAMP, feel free to skip this.
 
-There is no need to continue after Step 2 of their instructions as at that point Ananke takes over. The rest can be modified via the settings.
+There is no need to continue after Step 2 of their instructions as at that point Ananke takes over. The rest can be modified via the User Settings Macro.
 
 ### KAMP Settings
 | Setting | Default | Type | Description |
