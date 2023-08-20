@@ -9,8 +9,9 @@ This can not only be used to adjust settings on the fly, but also added to your 
 
 **Added to `printer.cfg`**
 ```
-[gcode_macro _optionscfg]
+[gcode_macro _usercfg]
 variable_audio_status: False
 gcode: # This line is required by Klipper.
 ```
-Add settings here to allow for persistence across reboots and prints. The prefex variable_ needs to be appended to the required setting and added under the line `[gcode_macro _optionscfg]` as shown in the example above.
+Add settings here to allow for persistence across reboots and prints. The prefex variable_ needs to be appended to the required setting and added under the line `[gcode_macro _usercfg]` as shown in the example above.
+cfg]` as shown in the example above.
