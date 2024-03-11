@@ -12,7 +12,7 @@ gcode: # This line is required by Klipper.
 [include Ananke/ananke.cfg]
 
 [idle_timeout]
-timeout: 1800
+timeout: 900
 gcode: _IDLER
 
 [pause_resume]
@@ -38,8 +38,7 @@ After you have restarted both Klipper and Moonraker Ananke will be active.
 ### Slicer Setup
 To make use of Ananke's features add these to your slicer profiles. This I have tested and can confirm it is compatible with the Slic3r family (PrucerSlicer, SuperSlicer and OrcaSlicer).
 
-##### KAMP
-If you are using KAMP make sure the `Labeling Objects` is selected in your slicer's printer profile.
+Make sure `Labeling Objects` is selected in your slicer's printer profile. THis is needed for adaptive meshing as well as for smart purging and 
 
 ![](https://raw.githubusercontent.com/kyleisah/Klipper-Adaptive-Meshing-Purging/main/Photos/Meshing-Assets/slicer-setting.png)
 
@@ -50,7 +49,12 @@ _Image from [KAMP Repository](https://github.com/kyleisah/Klipper-Adaptive-Meshi
 SET_GCODE_VARIABLE MACRO=_printcfg VARIABLE=extruder_temp VALUE={first_layer_temperature[initial_extruder]}
 SET_GCODE_VARIABLE MACRO=_printcfg VARIABLE=bed_temp VALUE={first_layer_bed_temperature[initial_extruder]}
 SET_GCODE_VARIABLE MACRO=_printcfg VARIABLE=total_layer_count VALUE={total_layer_count}
-SET_GCODE_VARIABLE MACRO=_printcfg VARIABLE=nozzle_size VALUE=0.4 ; Manually set 
+SET_GCODE_VARIABLE MACRO=_printcfg VARIABLE=nozzle_size VALUE={nozzle_diameter[0]}
+SET_GCODE_VARIABLE MACRO=_printcfg VARIABLE=material_type VALUE='"{filament_type[0]}"'
+SET_GCODE_VARIABLE MACRO=_printcfg VARIABLE=filter_fan VALUE=False
+SET_GCODE_VARIABLE MACRO=_printcfg VARIABLE=use_scrubber VALUE=False
+SET_GCODE_VARIABLE MACRO=_printcfg VARIABLE=chamber_temp VALUE="{chamber_temperature[0]}"
+PRINT_WARMUP
 START_PRINT
 ```
 ##### End G-code
@@ -72,13 +76,4 @@ LAYER_CHANGE_AFTER
 ```
 M600
 ```
-##### Filament preset
-```
-SET_GCODE_VARIABLE MACRO=_printcfg VARIABLE=material_type VALUE={filament_settings_id[0]}
-SET_GCODE_VARIABLE MACRO=_printcfg VARIABLE=material_color VALUE={filament_colour}
-SET_GCODE_VARIABLE MACRO=_printcfg VARIABLE=nevermore VALUE=False
-SET_GCODE_VARIABLE MACRO=_printcfg VARIABLE=use_scrubber VALUE=False
-SET_GCODE_VARIABLE MACRO=_printcfg VARIABLE=chamber_temp VALUE={chamber_temperature}
-```
-
 _It would be possible to set this up in Ultimaker Cura. Unfortunately due to its issues with layer change placeholders and commands as well as the limited UI, doing such would require post processing plugin. At this time I have not attempted this but will update once I have figured it out_
