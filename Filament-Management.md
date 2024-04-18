@@ -1,3 +1,5 @@
+## Macros
+## Settings
 ### Filament Sensor Settings
 | Setting | Default | Type | Description |
 |----------|---------|------|-------|
