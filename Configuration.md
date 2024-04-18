@@ -4,22 +4,22 @@ The following settings need to be set in your `printer.cfg`. If already present 
 [gcode_macro _usercfg]
 # Place all your customized options here. This will prevent them resetting on updates as well make backing up easier. Included is the basics to get your printer setup
 # example:
-variable_z_tilt: True                            # Use Z-Tilt
+#variable_z_tilt: True                           # Use Z-Tilt
 #variable_qgl: False                             # Use QGL
-variable_built_sheet: True                       # Use Build Sheet Auto Z Macro
-variable_filament_offset: True                   # Use Filament Auto offset adjustment
-variable_smart_park: True                        # Set to True to enable KAMP Smart Park
-#variable_docking_probe: False                    # Use Docking type probe eg Klicky
-variable_bed_mesh: True                          # Set to True to enable Autobed Leveling
-#variable_cleaning: False                         # Set to True to enable Nozzel cleaning
-variable_purging: True                           # Set to True to enable preprint Purging (Separate from Cleaning Purge)
-variable_auto_filament_sensor: True              # Filament sensor auto activation
+#variable_built_sheet: False                     # Use Build Sheet Auto Z Macro
+#variable_filament_offset: False                 # Use Filament Auto offset adjustment
+#variable_smart_park: False                      # Set to True to enable KAMP Smart Park
+#variable_docking_probe: False                   # Use Docking type probe eg Klicky
+#variable_bed_mesh: False                        # Set to True to enable Autobed Leveling
+#variable_cleaning: False                        # Set to True to enable Nozzel cleaning
+#variable_purging: False                         # Set to True to enable preprint Purging (Separate from Cleaning Purge)
+#variable_auto_filament_sensor: False            # Filament sensor auto activation
 #variable_auto_load: False                       # Filament auto load on runout
 #variable_auto_unload: False                     # Filament auto unload on runout
-variable_notify_knomi: True                      # Use KNOMI Display for notifications
-variable_notify_knomi_version: 2                 # Use 1 if have origional BTT firmware and 2 if using version 2 or DiverOfDark Firmware
-variable_notify_led: True                        # Use LED Status macros such as on the stealthburner
-#variable_notify_audio: False                     # Use audio feedback macros
+#variable_notify_knomi: False                    # Use KNOMI Display for notifications
+#variable_notify_knomi_version: 1                # Use 1 if have origional BTT firmware and 2 if using version 2 or DiverOfDark Firmware
+#variable_notify_led: False                      # Use LED Status macros such as on the stealthburner
+#variable_notify_audio: False                    # Use audio feedback macros
 gcode: # This line is required by Klipper.
 # Any code you put here will run at klipper startup.
 [include Ananke/ananke.cfg]
