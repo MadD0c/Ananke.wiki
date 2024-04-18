@@ -1,5 +1,7 @@
 ## Filament Handling Macros
 
+These are taken from [Filament Handling Macros](https://github.com/garethky/klipper-voron2.4-config/blob/mainline/printer_data/config/filaments.readme.md) and the ability to store z-Offsets has been added.
+
 ### What this does
 * Keep a number of filament presets stored in save variables by name. Filaments can be created and updated with `SETUP_FILAMENT`.
 * Assign a preset to the printer with `SET_FILAMENT`, the assignment survives printer restarts
