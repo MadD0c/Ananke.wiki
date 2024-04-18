@@ -5,7 +5,7 @@ They can be changed using one of the following methods:
 ```
 SET_GCODE_VARIABLE MACRO=_defaultcfg VARIABLE=[Setting] VALUE=[Required Value]
 ```
-This can not only be used to adjust settings on the fly, but also added to your slicer settings to adjust on a per print basis. Note if changed this way it will not persist post reboot or completion a print.
+This can not only be used to adjust settings on the fly, but also added to your slicer settings to adjust on a per print basis. Note if changed this way it will not persist post reboot or after completion of a print.
 
 **Added to `printer.cfg`**
 ```
