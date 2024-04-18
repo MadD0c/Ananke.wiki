@@ -32,6 +32,8 @@ SETUP_FILAMENT NAME=PP EXTRUDER=240 BED=100 OFFSET=0.00
 SETUP_FILAMENT NAME=FLEX EXTRUDER=240 BED=50 OFFSET=0.00
 ```
 
+Saved Offsets will added to any other offests at the start of the print and removed at the end.
+
 ## Filament Settings
 ### Filament Sensor Settings
 | Setting | Default | Type | Description |
