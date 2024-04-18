@@ -46,7 +46,7 @@ In OrcaSlicer also activate Support Multi bed types for the Auto build sheet Mac
 
 ![](https://github.com/SoftFever/OrcaSlicer/wiki/images/bed-types.gif)
 
-_Image from [OrcaSlicer Wiki](https://github.com/SoftFever/OrcaSlicer/wiki/bed-types)
+_Image from [OrcaSlicer Wiki](https://github.com/SoftFever/OrcaSlicer/wiki/bed-types)_
 ##### Start G-code
 ```
 SET_GCODE_VARIABLE MACRO=_printcfg VARIABLE=extruder_temp VALUE={first_layer_temperature[initial_extruder]}
