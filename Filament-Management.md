@@ -1,4 +1,38 @@
 ## Macros
+# Filament Handling Macros
+
+## What this does
+* Keep a number of filament presets stored in save variables by name. Filaments can be created and updated with `SETUP_FILAMENT`.
+* Assign a preset to the printer with `SET_FILAMENT`, the assignment survives printer restarts
+    * If you have a multi-tool printer you can assign a filament to each tool by tool index
+* Display all of the filaments with `LIST_FILAMENT` and show what filament is configured now with `FILAMENT_STATUS`
+
+This does not link in with Spoolman it only provides a printer based set of filament presents.
+
+## Multi-tool Printer Support
+All macros require a `TOOL_INDEX=n` parameter when used in a multi-extruder printer. Different filament types can be configured on independent extruders for IDEX and tool changer setups.
+
+Multi-tool printers also get a different `FILAMENT_STATUS` output that shows the status of each tool individually:
+```
+T0: None
+T1: PETG: Exruder: 250C, Heater Bed: 85C
+T2: None
+T3: PLA: Exruder: 220C, Heater Bed: 60C
+```
+
+## Filaments Starter Pack
+```
+SETUP_FILAMENT NAME=PLA EXTRUDER=215 BED=60 OFFSET=0.00
+SETUP_FILAMENT NAME=PETG EXTRUDER=250 BED=85 OFFSET=0.00
+SETUP_FILAMENT NAME=ASA EXTRUDER=260 BED=100 OFFSET=0.00
+SETUP_FILAMENT NAME=PC EXTRUDER=275 BED=100 OFFSET=0.00
+SETUP_FILAMENT NAME=PVB EXTRUDER=215 BED=75 OFFSET=0.00
+SETUP_FILAMENT NAME=ABS EXTRUDER=255 BED=100 OFFSET=0.00
+SETUP_FILAMENT NAME=HIPS EXTRUDER=220 BED=100 OFFSET=0.00
+SETUP_FILAMENT NAME=PP EXTRUDER=240 BED=100 OFFSET=0.00
+SETUP_FILAMENT NAME=FLEX EXTRUDER=240 BED=50 OFFSET=0.00
+```
+
 ## Settings
 ### Filament Sensor Settings
 | Setting | Default | Type | Description |
