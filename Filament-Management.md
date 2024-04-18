@@ -1,5 +1,4 @@
-## Macros
-# Filament Handling Macros
+## Filament Handling Macros
 
 ## What this does
 * Keep a number of filament presets stored in save variables by name. Filaments can be created and updated with `SETUP_FILAMENT`.
@@ -9,7 +8,7 @@
 
 This does not link in with Spoolman it only provides a printer based set of filament presents.
 
-## Multi-tool Printer Support
+### Multi-tool Printer Support
 All macros require a `TOOL_INDEX=n` parameter when used in a multi-extruder printer. Different filament types can be configured on independent extruders for IDEX and tool changer setups.
 
 Multi-tool printers also get a different `FILAMENT_STATUS` output that shows the status of each tool individually:
@@ -20,7 +19,7 @@ T2: None
 T3: PLA: Exruder: 220C, Heater Bed: 60C
 ```
 
-## Filaments Starter Pack
+### Filaments Starter Pack
 ```
 SETUP_FILAMENT NAME=PLA EXTRUDER=215 BED=60 OFFSET=0.00
 SETUP_FILAMENT NAME=PETG EXTRUDER=250 BED=85 OFFSET=0.00
@@ -33,7 +32,7 @@ SETUP_FILAMENT NAME=PP EXTRUDER=240 BED=100 OFFSET=0.00
 SETUP_FILAMENT NAME=FLEX EXTRUDER=240 BED=50 OFFSET=0.00
 ```
 
-## Settings
+## Filament Settings
 ### Filament Sensor Settings
 | Setting | Default | Type | Description |
 |----------|---------|------|-------|
