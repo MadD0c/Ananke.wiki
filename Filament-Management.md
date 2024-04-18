@@ -1,6 +1,6 @@
 ## Filament Handling Macros
 
-## What this does
+### What this does
 * Keep a number of filament presets stored in save variables by name. Filaments can be created and updated with `SETUP_FILAMENT`.
 * Assign a preset to the printer with `SET_FILAMENT`, the assignment survives printer restarts
     * If you have a multi-tool printer you can assign a filament to each tool by tool index
