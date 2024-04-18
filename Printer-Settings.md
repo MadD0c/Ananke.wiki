@@ -2,56 +2,57 @@
 ### Print Prep Variables
 | Setting | Default | Type | Description |
 |----------|---------|------|-------|
-| extruder_pretemp |150|Integer| |
+| extruder_pretemp |150|Integer|Extruder pre-heat temperature|
+| z_tilt |False|Boolean| Use Z-Tilt |
+| qgl |False|Boolean| Use QGL |
+| built_sheet |False|Boolean| Use Build Sheet Auto Z Macro |
+| filament_offset |False|Boolean| Use Filament Auto offset adjustment |
 
 ### Printer Idle Variables
 | Setting | Default | Type | Description |
 |----------|---------|------|-------|
-| idle_extruder |False|Boolean| |
-| idle_bed |True|Boolean| |
-| idle_chamber |False|Boolean| |
+| idler_extruder |False|Boolean| |
+| idler_bed |True|Boolean| |
+| idler_chamber |False|Boolean| |
 | idle_steppers |True|Boolean| |
-| idle_power |False|Boolean| |
-| idle_time |900|Integer| |
+| idler_power |False|Boolean| |
+| idler_led_off |True|Boolean| |
 
 
 ### Print Head Parking Variables
 | Setting | Default | Type | Description |
 |----------|---------|------|-------|
-| park_x |10|Integer| |
-| park_y |250|Integer| |
-| park_z_delta |10|Integer| |
-| park_z_min |50|Integer| |
-| park_speed |2000|Integer| |
-| park_extrude |1.0|Integer| |
-| maint_x |75|Integer| |
-| maint_y |0|Integer| |
-| maint_z |100|Integer| |
-| standby_x |150|Integer| |
-| standby_y |150|Integer| |
-| standby_z |10|Integer| |
-| preheat_x |10|Integer| |
-| preheat_y |10|Integer| |
-| preheat_z |50|Integer| |
-| park_kamp |True|Boolean| Set to True to enable KAMP Smart Park |
-
+| park_x |10|Integer| Routine parking x position |
+| park_y |250|Integer| Routine parking y position |
+| park_z_delta |10|Integer|  Routine parking z delta position |
+| park_z_min |50|Integer|  Routine parking z minimum position |
+| park_speed |2000|Integer|  Routine parking speed |
+| park_extrude |1.0|Integer|  Routine parking extrusion |
+| park_maint_x |75|Integer|  Maintanance parking x position |
+| park_maint_y |0|Integer|  Maintanance parking y position |
+| park_maint_z |100|Integer|  Maintanance parking z position |
+| park_purge_x |250|Integer|  Purge parking x position |
+| park_purge_y |305|Integer|  Purge parking y position |
+| park_purge_z |10|Integer|  Purge parking z position |
+| park_standby_x |150|Integer|  Standby parking x position |
+| park_standby_y |150|Integer|  Standby parking y position |
+| park_standby_z |10|Integer|  Standby parking z position |
+| park_preheat_x |10|Integer|  Preheat parking x position |
+| park_preheat_y |10|Integer|  Preheat parking y position |
+| park_preheat_z |50|Integer|  Preheat parking z position |
+| park_filament_x |10|Integer|  Preheat parking x position |
+| park_filament_y |10|Integer|  Preheat parking y position |
+| park_filament_z |50|Integer|  Preheat parking z position |
 
 ### Chamber Variables
 | Setting | Default | Type | Description |
 |----------|---------|------|-------|
-| chamber_name |chamber|String| |
-| chamber_type |temperature_sensor|String| |
-| chamber_time |10|Integer| |
-| heat_soak |False|Boolean| |
-| time_soak |False|Boolean| |
-| temp_soak |False|Boolean| |
-| nevermore_name |nevermore|String| |
-| nevermore_type |fan_generic|String| |
-| nevermore_speed |1.0|Integer| |
-| scrub_time |10|Integer| |
-| scrub_speed |1.0|Integer| |
-| hours_until_replacementv |0|Integer| |
-| filter_replacement |M118 Replace Filter Media|String| |
+| chamber_heater |heater_bed|String|   |
+| chamber_heater_target |100|Integer|   |
+| chamber_sensor_type |temperature_sensor|String|   |
+| chamber_sensor_name |chamber|String|   |
+| chamber_heater_soak_temp |30|Integer|   |
+| chamber_heater_soak_time |30|Integer|   |
 
 
 ### Controller Fan Variables
@@ -65,18 +66,18 @@
 ### Probing and Tramming Variables
 | Setting | Default | Type | Description |
 |----------|---------|------|-------|
-| docking_probe |False|Boolean| |
-| attach_macro |Attach_Probe|Macro| |
-| detach_macro |Dock_Probe|Macro| |
-| z_tilt |True|Boolean| |
-| qgl |False|Boolean| |
+| docking_probe |False|Boolean| Use Docking type probe eg Klicky |
+| attach_macro |Attach_Probe|Macro| Your attach probe macro |
+| detach_macro |Dock_Probe|Macro| Your Docking macro |
+
 
 ### Bed Mesh Variables
 | Setting | Default | Type | Description |
 |----------|---------|------|-------|
 | bed_mesh |True|Boolean| Set to True to enable Autobed Leveling |
-| mesh_profile |default|String| Name of saved mesh to load if KAMP disabled |
-| kamp |True|Boolean| Set to True to enable KAMP Meshing |
+| mesh_profile |default|String| Name of saved mesh to load if disabled |
+| adaptive_mesh |True|Boolean| Set to True to enable Adaptive Meshing |
+| adaptive_mesh_margin |0|Integer| Expands the mesh size in millimeters if desired. Leave at 0 to disable. |
 
 ### Nozzle Cleaning Variables 
 | Setting | Default | Type | Description |
@@ -109,29 +110,22 @@
 ### Print Purge Variables
 | Setting | Default | Type | Description |
 |----------|---------|------|-------|
-| purging |True|Boolean| Set to True to enable prePrint Purging (Separate from Cleaning Purge) |
-| purge_kamp |True|Boolean| Set to True to enable KAMP Purge |
-
-
-#### Simple Purge Line Settings
-| Setting | Default | Type | Description |
-|----------|---------|------|-------|
-| purge_z_height |0.4|Integer| Height above the bed to purge |
-| purge_tip_distance |3|Integer| Distance between filament tip and nozzle before purge (this will require some tuning) |
-| purge_amount |40|Integer| Amount of filament to purge |
-| purge_flow_rate |10|Integer| Desired flow rate in mm3/s |
-| purge_x_default |10|Integer| X location to purge, overwritten if adaptive is True |
-| purge_y_default |10|Integer| Y location to purge, overwritten if adaptive is True |
-| purge_size |10|Integer| Size of the logo |
-| purge_travel_speed |300|Integer| Travel speed |
-
+| purging |False|Boolean| Set to True to enable preprint Purging (Separate from Cleaning Purge) |
+| purge_type |Line|String| Set to prefered Purge type - Line or Voron |
+| purge_height |0.8|Integer| Z position of nozzle during purge. |
+| purge_tip_distance |0|Integer| Distance between tip of filament and nozzle before purge. Should be similar to PRINT_END final retract amount. |
+| purge_margin |50|Integer| Distance the purge will be in front of the print area. |
+| purge_amount |30|Integer| Amount of filament to be purged prior to printing. |
+| purge_flow_rate |12|Integer| Flow rate of purge in mm3/s. |
+| purge_debug | False|Boolean| |
 
 
 ### Post Print Variables #####
 | Setting | Default | Type | Description |
 |----------|---------|------|-------|
 | end_print |True|Boolean| |
-| power_off |False|Boolean| |
-| off_macro |POWEROFF|Macro| |
-| unload_filament |False|Boolean| |
-| m600 |M600|Macro| |
+| end_print_power_off |False|Boolean| Power off post print |
+| end_print_unload_filament |False|Boolean| Unload fillament post print |
+| end_print_unload_macro |UNLOAD_FILAMENT|String| |
+| end_print_retract_filament |True|Boolean| |
+| end_print_retract_length |300|Integer| |
