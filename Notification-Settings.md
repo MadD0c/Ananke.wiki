@@ -1,3 +1,6 @@
+## Macros
+
+## Settings
 ### Notification Settings
 | Setting | Default | Type | Description |
 |----------|---------|------|-------|
